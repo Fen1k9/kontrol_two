@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Клиенты</title>
+</head>
+<body>
+    <h1>Клиенты</h1>
+    <div>
+        {% for client in clients %}
+            <div>
+                <h2><a href="/client/{{ client.id }}/">{{ client.name }}</a></h2>
+                <p>Телефон: {{ client.phone }} | Email: {{ client.email }}</p>
+                <hr>
+            </div>
+        {% empty %}
+            <p>Клиенты не найдены</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

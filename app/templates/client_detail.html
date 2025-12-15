@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказы клиента: {{ client.name }}</title>
+</head>
+<body>
+    <h1>Заказы клиента: {{ client.name }}</h1>
+    <p>Телефон: {{ client.phone }}</p>
+    <p>Email: {{ client.email }}</p>
+
+    <div>
+        {% for order in orders %}
+            <div>
+                <p><strong>Товары:</strong> {{ order.items }}</p>
+                <p><strong>Дата:</strong> {{ order.date }}</p>
+                <p><strong>Сумма:</strong> {{ order.total_amount }} руб.</p>
+                <hr>
+            </div>
+        {% empty %}
+            <p>Заказы не найдены</p>
+        {% endfor %}
+    </div>
+
+    <form method="get">
+        С: <input type="date" name="start_date" value="{{ start_date }}">
+        По: <input type="date" name="end_date" value="{{ end_date }}">
+        <button type="submit">Фильтровать</button>
+        <a href="?">Сбросить</a>
+    </form>
+</body>
+</html>
